@@ -1,6 +1,6 @@
 # BLE-BMS → UART köprigi
 
-ESP32 (MicroPython) batareyaning BMS'iga Bluetooth (BLE) orqali ulanadi, undan kuçlanish, zaryad foizi va haroratlarni oladi va **monitorga UART orqali JBD formatida** yuboradi.
+**Elektroskuterning akkumulyatori bilan monitori orasidagi aloqani tartibga soluvçi köprik.** ESP32 (MicroPython) akkumulyatorning BMS'iga Bluetooth (BLE) orqali ulanadi, undan kuçlanish, zaryad foizi va haroratlarni oladi va **skuter monitoriga UART orqali JBD formatida** yuboradi.
 
 Qisqaça:
 
@@ -14,7 +14,7 @@ Batareya (LK8625 / LR381V10)              ESP32                       Monitor
 
 ## Muammo va yeçim
 
-**Avval JBD edi.** Tizimda JBD turidagi BMS bor edi. Monitor JBD tilida gaplaşadi: u sekundiga bir marta «basic info» freymini (`DD 03 … 77`) kutadi, tezlik 9600 baud. Eski ESP32 kodi hech narsani özgartirmasdan BMS'ning BLE javobini monitorga **xom holda** uzatardi. Ikkala tomon bir xil tilda gaplaşgani uçun şu yetarli edi.
+**Avval JBD edi.** Elektroskuter tizimida JBD turidagi BMS bor edi. Monitor JBD tilida gaplaşadi: u sekundiga bir marta «basic info» freymini (`DD 03 … 77`) kutadi, tezlik 9600 baud. Eski ESP32 kodi hech narsani özgartirmasdan BMS'ning BLE javobini monitorga **xom holda** uzatardi. Ikkala tomon bir xil tilda gaplaşgani uçun şu yetarli edi.
 
 **Keyin batareya almaştirildi.** Yangi batareya (LK8625 / LR381V10) JBD emas. U özining BLE protokolida (`3A 7E …`) gaplaşadi. Endi xom uzatiş işlamaydi: monitor tuşunmaydigan baytlar oladi.
 
@@ -24,16 +24,34 @@ JBD freymining tuzilişi (uzunlik `0x28`, uç harorat, 11 baytli qöşimça qism
 
 ## Batareya va BMS
 
-Hozirgi batareya JBD emas. Uning maʼlumotini telefonda WeChat mini-dasturi körsatadi, ishlab çiqaruvçini şu mini-dasturning «More Info» sahifasidan aniqladim.
+Hozirgi batareya **elektroskuterning akkumulyatori** bölib, uning BMS'i JBD emas. Maʼlumotini telefonda WeChat mini-dasturi körsatadi, ishlab çiqaruvçini şu mini-dasturning «More Info» sahifasidan aniqladim.
 
 | | |
 |---|---|
+| Qurilma turi | elektroskuter akkumulyatori (BMS shu akkumulyatorning özida) |
 | Batareya modeli | `LK8625` / `LR381V10` |
 | Bluetooth nomi | `LK8625` |
 | Mini-dastur (WeChat) | **保锂安** (Bǎolǐ'ān, «Baoli'an»), to'liq nomi 保锂安BMS智电管理系统, yaʼni «Baoli'an BMS aqlli quvvat boşqaruv tizimi» |
 | Mini-dastur egasi (kompaniya) | **深圳市锂神电源科技有限公司** (Shēnzhèn Shì Lǐshén Diànyuán Kējì Yǒuxiàn Gōngsī). Inglizça tarjimasi: Shenzhen Lishen Power Technology Co., Ltd. Rasmiy lotin yozuvi tekşirilmagan |
 | Xizmat toifasi (WeChat) | 设备管理 (qurilmalarni boşqaruv) |
 | Bluetooth çipi | Telink, Xitoyçada 泰凌微电子 (MAC manzil boşi `A4:C1:38` bölyiça). Bu faqat çip ishlab çiqaruvçisi, BMS kompaniyasi emas |
+
+### Akkumulyatordagi stiker va mini-dastur kodi
+
+Akkumulyator korpusiga yopishtirilgan stikerda uç narsa bor: kvadrat QR kod (batareyani mini-dasturga boğlaş uçun, har batareyaniki özining raqami bilan), Bluetooth manzili (12 belgi, ikki nuqtasiz) va dumaloq **mini-dastur kodi**. Ishlab çiqaruvçini topişga yordam bersin deb faqat mini-dastur kodini keltiraman. Batareyaning shaxsiy QR kodi va raqami keltirilmagan.
+
+<p align="center">
+  <img src="docs/baoli-an-mini-dastur-kodi.png" width="240" alt="保锂安 WeChat mini-dasturining kodi">
+</p>
+
+Stikerdagi Xitoy matni:
+
+| Xitoyçada | Maʼnosi |
+|---|---|
+| 1. 扫码连接小程序 | 1. Kodni skanerlab, mini-dasturga ulaning |
+| 2. 扫描二维码或输入编号绑定电池 | 2. QR kodni skanerlang yoki raqamni kiriting va batareyani boğlang |
+
+Kod WeChat ilovasidagi skaner bilan oçilişi kerak va **保锂安** mini-dasturini körsatişi kerak. Rasm stiker fotosuratidan qirqib olingan, skanerda işlashi tekşirilmagan. Işlamasa, WeChat'da «保锂安» deb qidiring.
 
 Eslatmalar:
 - 锂神 (Lǐshén) kompaniyasi 力神 (Lìshén, Tianjin Lishen) batareya kompaniyasi bilan **bir narsa emas**, ularni adaştirmang.
@@ -54,7 +72,7 @@ Batareya bir vaqtda **faqat bitta** qurilma bilan gaplaşadi. Telefondagi batare
 ## Örnatiş
 
 1. ESP32'ga MicroPython örnatiladi. Kod **ESP32-C3** platasida, MicroPython 1.29 bilan sinalgan. Boşqa ESP32 platalarida ham `bluetooth` moduli bölsa işlaşi kerak, lekin sinalmagan.
-2. `main.py` ni oçib, `TARGET_ADDR` ga batareyaning Bluetooth manzilini (MAC) yozing. Manzil batareyadagi stikerda yoki BLE skaner ilovasida (masalan, nRF Connect) «LK8625» nomli qurilma sifatida körinadi. Fayldagi `AA:BB:CC:DD:EE:FF` faqat namuna.
+2. `main.py` ni oçib, `TARGET_ADDR` ga batareyaning Bluetooth manzilini (MAC) yozing. Manzil batareyadagi stikerda ikki nuqtasiz (`AABBCCDDEEFF`) yoziladi, kodga ikki nuqta bilan yozing (`AA:BB:CC:DD:EE:FF`). Yoki BLE skaner ilovasida (masalan, nRF Connect) «LK8625» nomli qurilma sifatida körinadi. Fayldagi `AA:BB:CC:DD:EE:FF` faqat namuna.
 3. Faylni plataga **`main.py`** nomi bilan saqlang (Thonny: Fayl → Saqlaş → MicroPython qurilmasi). Plata qayta yoqilganda kod özi boşlanadi.
 4. Konsolda (Thonny'dagi Shell) `Ulandi, notify yoqildi. Ko'prik ishlayapti.` yozuvini körişingiz kerak.
 
