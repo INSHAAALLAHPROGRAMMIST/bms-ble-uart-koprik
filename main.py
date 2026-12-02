@@ -118,7 +118,7 @@ def hexs(data, sep=" "):
 
 
 def str_to_addr(s):
-    # "A4:C1:38:..." matnini 6 baytli manzilga o'tkazadi (gap_connect shuni kutadi).
+    # "AA:BB:CC:..." matnini 6 baytli manzilga o'tkazadi (gap_connect shuni kutadi).
     return bytes(int(x, 16) for x in s.split(":"))
 
 
