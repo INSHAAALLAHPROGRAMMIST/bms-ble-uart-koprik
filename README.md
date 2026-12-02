@@ -51,7 +51,7 @@ Stikerdagi Xitoy matni:
 | 1. 扫码连接小程序 | 1. Kodni skanerlab, mini-dasturga ulaning |
 | 2. 扫描二维码或输入编号绑定电池 | 2. QR kodni skanerlang yoki raqamni kiriting va batareyani boğlang |
 
-Kod WeChat ilovasidagi skaner bilan oçilişi kerak va **保锂安** mini-dasturini körsatişi kerak. Rasm stiker fotosuratidan qirqib olinib, oq-qora qilib tozalangan (yorğlik notekisligi olib tashlangan, çiziqlar tiniqlaştirilgan); skanerda işlashi tekşirilmagan. Işlamasa, WeChat'da «保锂安» deb qidiring.
+Kod WeChat ilovasidagi skaner bilan oçilişi kerak va **保锂安** mini-dasturini körsatişi kerak. Rasm stiker fotosuratidan qirqib olinib, oq-qora qilib tozalangan (yoruğlik notekisligi olib tashlangan, çiziqlar tiniqlaştirilgan); skanerda işlashi tekşirilmagan. Işlamasa, WeChat'da «保锂安» deb qidiring.
 
 Eslatmalar:
 - 锂神 (Lǐshén) kompaniyasi 力神 (Lìshén, Tianjin Lishen) batareya kompaniyasi bilan **bir narsa emas**, ularni adaştirmang.
