@@ -10,7 +10,7 @@ Batareya (LK8625 / LR381V10)              ESP32                       Monitor
                                     JBD'ga tarjima qiladi         (DD 03 … 77), 9600 baud
 ```
 
-[Muammo va yeçim](#muammo-va-yeçim) · [Ulaş](#ulaş) · [Örnatiş](#örnatiş) · [Sozlamalar](#sozlamalar) · [Qanday işlaydi](#qanday-işlaydi) · [Protokollar](#protokollar) · [Tekşirilgan va tekşirilmagan](#tekşirilgan-va-tekşirilmagan) · [Nosozliklar](#nosozliklar)
+[Muammo va yeçim](#muammo-va-yeçim) · [Batareya va BMS](#batareya-va-bms) · [Ulaş](#ulaş) · [Örnatiş](#örnatiş) · [Sozlamalar](#sozlamalar) · [Qanday işlaydi](#qanday-işlaydi) · [Protokollar](#protokollar) · [Tekşirilgan va tekşirilmagan](#tekşirilgan-va-tekşirilmagan) · [Nosozliklar](#nosozliklar)
 
 ## Muammo va yeçim
 
@@ -21,6 +21,24 @@ Batareya (LK8625 / LR381V10)              ESP32                       Monitor
 **Yeçim.** Monitorga tegmaymiz. ESP32 endi batareyadan maʼlumotni özi **oladi**, tuşunadi va monitor biladigan **JBD freymiga aylantirib** yuboradi. Şuning uçun kodda JBD qismi (`build_jbd_basic`, `build_jbd_cells`) saqlangan: u monitor tomoni uçun kerak, batareya tomoni uçun emas.
 
 JBD freymining tuzilişi (uzunlik `0x28`, uç harorat, 11 baytli qöşimça qism) eski BMS'ning logik analizator yozuvidan olingan.
+
+## Batareya va BMS
+
+Hozirgi batareya JBD emas. Uning maʼlumotini telefonda WeChat mini-dasturi körsatadi, ishlab çiqaruvçini şu mini-dasturning «More Info» sahifasidan aniqladim.
+
+| | |
+|---|---|
+| Batareya modeli | `LK8625` / `LR381V10` |
+| Bluetooth nomi | `LK8625` |
+| Mini-dastur (WeChat) | **保锂安** (Bǎolǐ'ān, «Baoli'an»), to'liq nomi 保锂安BMS智电管理系统, yaʼni «Baoli'an BMS aqlli quvvat boşqaruv tizimi» |
+| Mini-dastur egasi (kompaniya) | **深圳市锂神电源科技有限公司** (Shēnzhèn Shì Lǐshén Diànyuán Kējì Yǒuxiàn Gōngsī). Inglizça tarjimasi: Shenzhen Lishen Power Technology Co., Ltd. Rasmiy lotin yozuvi tekşirilmagan |
+| Xizmat toifasi (WeChat) | 设备管理 (qurilmalarni boşqaruv) |
+| Bluetooth çipi | Telink, Xitoyçada 泰凌微电子 (MAC manzil boşi `A4:C1:38` bölyiça). Bu faqat çip ishlab çiqaruvçisi, BMS kompaniyasi emas |
+
+Eslatmalar:
+- 锂神 (Lǐshén) kompaniyasi 力神 (Lìshén, Tianjin Lishen) batareya kompaniyasi bilan **bir narsa emas**, ularni adaştirmang.
+- Mini-dastur egasi BMS tizimining dasturiy tomoni egasi. Batareya paketini aynan o'sha kompaniya yiğganini bu ma'lumot isbotlamaydi.
+- JBD kompaniyasining BMS'i boşqa mahsulot, hozirgi batareya uning protokolida gaplaşmaydi.
 
 ## Ulaş
 
